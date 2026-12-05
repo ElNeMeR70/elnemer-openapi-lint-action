@@ -1,0 +1,24 @@
+name: 'ElNeMeR OpenAPI 3.x Spec Quality & Security Linter'
+author: 'Eng. Mahmoud Bek ElNemer'
+description: 'Zero-dependency GitHub Action validating OpenAPI 3.x JSON contracts for operationIds, error responses, and security definitions.'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+inputs:
+  spec:
+    description: 'Path to OpenAPI JSON file'
+    required: false
+    default: 'openapi.json'
+  strict:
+    description: 'Fail build on warnings (true/false)'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run ElNeMeR OpenAPI 3.x Spec Quality & Security Linter
+      shell: bash
+      env:
+        INPUT_SPEC: ${{ inputs.spec }}
+        INPUT_STRICT: ${{ inputs.strict }}
+      run: python3 "${{ github.action_path }}/entrypoint.py"
